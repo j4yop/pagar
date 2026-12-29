@@ -11,6 +11,7 @@ import {
   extractMonth,
   extractState,
   getLines,
+  matchLineAmount,
   parseAmount,
   type FieldConfidence,
 } from "./fields";
@@ -173,9 +174,9 @@ export function extractPayslip(rawText: string): PayslipExtraction {
   };
 
   for (const line of lines) {
-    const amountMatch = line.match(/(?:₹|rs\.?|inr)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i);
-    const amountPaise = parseAmount(line);
-    const beforeAmount = amountMatch && amountMatch.index !== undefined ? line.slice(0, amountMatch.index) : line;
+    const amountMatch = matchLineAmount(line);
+    const amountPaise = amountMatch?.amountPaise ?? null;
+    const beforeAmount = amountMatch ? line.slice(0, amountMatch.index) : line;
     const label = cleanItemLabel(beforeAmount);
 
     if (amountPaise === null) {

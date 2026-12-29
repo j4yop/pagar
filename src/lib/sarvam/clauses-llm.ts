@@ -219,7 +219,18 @@ export async function extractClauseRecordsHybrid(text: string, allowLlm = true):
     const byType = new Map<ClauseType, ClauseRecord>();
     for (const record of llmRecords) byType.set(record.type, record);
     for (const record of regexRecords) {
-      if (!byType.has(record.type)) byType.set(record.type, record);
+      const existing = byType.get(record.type);
+      if (!existing) {
+        byType.set(record.type, record);
+      } else {
+        // LLM wins the quote and any field it read; deterministic fields fill the gaps.
+        byType.set(record.type, {
+          ...record,
+          ...existing,
+          quote: existing.quote ?? record.quote,
+          fields: { ...(record.fields ?? {}), ...(existing.fields ?? {}) },
+        });
+      }
     }
     const ordered = CLAUSE_TYPES.flatMap((type) => {
       const record = byType.get(type);

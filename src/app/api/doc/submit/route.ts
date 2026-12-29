@@ -6,7 +6,8 @@
 import { extractPdfText } from "@/lib/extract/pdf";
 import { isSarvamConfigured, SarvamError, startParseJob } from "@/lib/sarvam/client";
 
-const MAX_BYTES = 10 * 1024 * 1024;
+// Vercel Functions cap request bodies well below 10 MB; 4 MB keeps the UI honest.
+const MAX_BYTES = 4 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = [".pdf", ".png", ".jpg", ".jpeg", ".docx"];
 
 function json(body: unknown, status = 200): Response {
@@ -45,7 +46,7 @@ export async function POST(request: Request): Promise<Response> {
   }
   if (file.size === 0) return error("EMPTY_FILE", "That file is empty. Try another document.", 400);
   if (file.size > MAX_BYTES) {
-    return error("FILE_TOO_LARGE", "The file is larger than 10 MB. Upload a smaller document.", 413);
+    return error("FILE_TOO_LARGE", "The file is larger than 4 MB. Upload a smaller document.", 413);
   }
   const isPdf = ext === ".pdf" || file.type === "application/pdf";
 

@@ -71,7 +71,7 @@ export function ConfirmPayslip({
   const [otherDeductions, setOtherDeductions] = useState<Row[]>(rowsFrom(initial.otherDeductions));
   const [netPaid, setNetPaid] = useState(toInput(initial.netPaidPaise));
   const [pfApplicable, setPfApplicable] = useState(true);
-  const [pfActualBasis, setPfActualBasis] = useState(false);
+  const [pfBasis, setPfBasis] = useState<"unknown" | "ceiling" | "actual">("unknown");
   const [gender, setGender] = useState<Gender | "">("");
   const [disability, setDisability] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -131,7 +131,7 @@ export function ConfirmPayslip({
       gender: gender || undefined,
       disability,
       pfApplicable,
-      pfActualBasis,
+      pfActualBasis: pfBasis === "unknown" ? undefined : pfBasis === "actual",
       earnings: earningsParsed.map((row) => ({ label: row.label, amountPaise: row.amountPaise as number })),
       pfEmployeePaise: toPaise(pfEmployee) ?? 0,
       pfEmployerPaise: toPaise(pfEmployer) ?? 0,
@@ -315,7 +315,17 @@ export function ConfirmPayslip({
             <SectionTitle kicker="Applicability" title="PF, ESI and PT context" />
             <div className="grid gap-2.5 sm:grid-cols-2">
               <Toggle id="pf-applicable" checked={pfApplicable} onChange={setPfApplicable} label="PF applies to this employment" hint="Turn off only for an excluded employee or an uncovered establishment." />
-              <Toggle id="pf-actual" checked={pfActualBasis} onChange={setPfActualBasis} label="PF is on actual Basic+DA above the ceiling" hint="Leave off when PF is capped at the ₹25,000 statutory wage ceiling." />
+              <label className="block rounded-lg border border-line bg-white/50 p-3 text-sm" htmlFor="pf-basis">
+                <span className="mb-1 block font-semibold">PF contribution basis</span>
+                <select id="pf-basis" className="field" value={pfBasis} onChange={(e) => setPfBasis(e.target.value as "unknown" | "ceiling" | "actual")}>
+                  <option value="unknown">Not sure — show the statutory range</option>
+                  <option value="ceiling">Capped at the ₹25,000 statutory ceiling</option>
+                  <option value="actual">Actual Basic+DA above the ceiling</option>
+                </select>
+                <span className="mt-1 block text-xs leading-5 text-muted">
+                  Choose “not sure” unless the payslip or policy states the basis. Pagar then shows both permissible PF amounts.
+                </span>
+              </label>
               <Toggle id="disability" checked={disability} onChange={setDisability} label="Person with disability (ESI ceiling ₹25,000)" />
               <label className="block rounded-lg border border-line bg-white/50 p-3 text-sm" htmlFor="gender">
                 <span className="mb-1 block font-semibold">Gender (optional, for Maharashtra PT)</span>

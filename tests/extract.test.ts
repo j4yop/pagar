@@ -147,6 +147,13 @@ Net Pay ₹42,000`;
     expect(ext.month).toBe("2026-10");
     expect(ext.state).toBe("MH");
     expect(ext.employerName).toBe("ACME Industries Limited");
+    expect(ext.earnings).toEqual([
+      { label: "Basic", amountPaise: 2_500_000 },
+      { label: "Dearness Allowance", amountPaise: 500_000 },
+      { label: "HRA", amountPaise: 1_200_000 },
+      { label: "Conveyance Allowance", amountPaise: 200_000 },
+    ]);
+    expect(ext.grossPaise).toBe(4_400_000);
     expect(ext.pfEmployeePaise).toBe(180_000);
     expect(ext.ptPaise).toBe(20_000);
     expect(ext.netPaidPaise).toBe(4_200_000);

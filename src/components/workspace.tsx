@@ -561,7 +561,7 @@ export function Workspace() {
                     >
                       <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/70 text-xl" aria-hidden>↑</span>
                       <span className="mt-3 text-sm font-bold text-ink">Drop a {docType === "payslip" ? "payslip" : "offer letter"} here</span>
-                      <span className="mt-1 text-xs leading-5 text-muted">or click to choose · PDF, JPG, PNG or DOCX · max 10 MB</span>
+                      <span className="mt-1 text-xs leading-5 text-muted">or click to choose · PDF, JPG, PNG or DOCX · max 4 MB</span>
                       <span className="mt-3 chip chip-muted">India · INR ₹ only</span>
                       <input
                         id="file-upload"

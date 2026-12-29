@@ -55,6 +55,33 @@ export function parseAmount(text: string): Paise | null {
   return tokenToPaise(m[1]);
 }
 
+export interface LineAmount {
+  amountPaise: Paise;
+  index: number;
+  length: number;
+}
+
+/**
+ * Amount on a line. Currency-marked amounts are preferred; a bare trailing table cell
+ * such as "18,000.00" or "25000.00" is also accepted so DOCX/table text without ₹ works.
+ */
+export function matchLineAmount(line: string): LineAmount | null {
+  const marked = line.match(/(?:₹|rs\.?|inr)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i);
+  if (marked && marked.index !== undefined) {
+    const amountPaise = tokenToPaise(marked[1]);
+    if (amountPaise !== null) return { amountPaise, index: marked.index, length: marked[0].length };
+  }
+  const bare = line.match(/(?:^|\s)([0-9]{1,3}(?:,[0-9]{2,3})+(?:\.[0-9]{1,2})?|[0-9]+\.[0-9]{2})\s*(?:dr|cr)?$/i);
+  if (bare && bare.index !== undefined) {
+    const amountPaise = tokenToPaise(bare[1]);
+    if (amountPaise !== null) {
+      const offset = bare[0].startsWith(bare[1]) ? 0 : 1;
+      return { amountPaise, index: bare.index + offset, length: bare[1].length };
+    }
+  }
+  return null;
+}
+
 /** All ₹/Rs./INR amounts on a line, as integer paise, in order of appearance. */
 export function parseAllAmounts(text: string): Paise[] {
   const re = /(?:₹|rs\.?|inr)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/gi;
@@ -85,16 +112,13 @@ export function cleanLabel(raw: string): string {
 export function extractLineItems(text: string): ExtractedLineItem[] {
   const lines = getLines(text);
   const items: ExtractedLineItem[] = [];
-  const re = /(?:₹|rs\.?|inr)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i;
   lines.forEach((line, lineIndex) => {
-    const m = line.match(re);
-    if (!m || m.index === undefined) return;
-    const amountPaise = tokenToPaise(m[1]);
-    if (amountPaise === null) return;
-    const label = cleanLabel(line.slice(0, m.index));
-    const extra = line.slice(m.index + m[0].length).trim();
+    const match = matchLineAmount(line);
+    if (!match) return;
+    const label = cleanLabel(line.slice(0, match.index));
+    const extra = line.slice(match.index + match.length).trim();
     if (label.length < 2 || !/[a-z]/i.test(label)) return;
-    items.push({ label, amountPaise, extra, line, lineIndex });
+    items.push({ label, amountPaise: match.amountPaise, extra, line, lineIndex });
   });
   return items;
 }
