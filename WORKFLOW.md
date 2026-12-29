@@ -477,7 +477,7 @@ Update this table at each gate; it is the single source of truth during the buil
 | Stage | Status | Gate evidence | Commit / URL |
 |---|---|---|---|
 | S0 Foundation | **Done** 18:25 IST | public repo pushed; `typecheck`/`lint`/`build` green; `/api/health` 200 on live URL; Vercel SSO protection disabled for public judging | `278032d` + stage-0 close · <https://pagar-main-ec61.vercel.app/api/health> |
-| S1 Rule pack + engine | Not started | — | — |
+| S1 Rule pack + engine | **Done** 18:37 IST | `pnpm test` 133/133 passing (11 files); `typecheck`, `lint`, `build` green; worked examples (payslip A, payslip B, offer, 50% rule, Sep-2026 split month) exact; India-only + anti-hardcode scans green; rule sources documented | `src/lib/engine`, `src/lib/rules`, `tests/`, `docs/rule-sources.md` |
 | S2 Samples + Document AI | Not started | — | — |
 | S3 Report UI | Not started | — | — |
 | S4 Clauses + HR pack + privacy | Not started | — | — |

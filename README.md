@@ -6,7 +6,7 @@ Pagar reads an Indian offer letter or payslip, computes the real in-hand salary 
 
 Built for the **Sarvam Year-End Hackathon** · Track: **Save More Money** · Deadline: 30 Dec 2026, 00:00 IST · **Repo:** <https://github.com/j4yop/pagar>
 
-> **Build status:** Stage 0 complete — repo, research archive, workflow, Next.js + Vercel skeleton live at **<https://pagar-main-ec61.vercel.app>**. The app is being built stage by stage — see [`WORKFLOW.md`](WORKFLOW.md) for the live stage board.
+> **Build status:** Stage 1 complete (18:37 IST) — deterministic India rule engine + 133 passing tests; Stage 0 skeleton live at **<https://pagar-main-ec61.vercel.app>**. Stages 2–8 (Document AI pipeline, report UI, HR pack, grounded voice, docs/demo) are in progress — see [`WORKFLOW.md`](WORKFLOW.md) for the live stage board.
 
 ---
 
@@ -39,10 +39,10 @@ A keyless test enforces the rule pack, fixtures and formatters. See spec §0.1: 
 
 | Feature | Status |
 |---|---|
-| F2 Payslip Truth audit | Planned — Stage 1/3 |
-| F1 Offer Truth decode | Planned — Stage 1/3 |
-| F3 50% wage-rule check | Planned — Stage 1/3 |
-| F4 Clause risk decoder | Planned — Stage 2/4 |
+| F2 Payslip Truth audit | Engine + tests done (Stage 1); report UI + Document AI pending (Stages 2–3) |
+| F1 Offer Truth decode | Engine + tests done (Stage 1); report UI + Document AI pending (Stages 2–3) |
+| F3 50% wage-rule check | Engine + tests done (Stage 1); highlighted in report UI (Stage 3) |
+| F4 Clause risk decoder | Rule thresholds + quote verification done (Stage 1); extraction + UI pending (Stages 2–4) |
 | F9 Grounded voice Q&A | Planned — Stage 5 |
 | F10 HR action pack | Planned — Stage 4 |
 | F12 Privacy-by-default | Planned — Stage 4 |
