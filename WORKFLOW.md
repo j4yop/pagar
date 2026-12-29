@@ -4,7 +4,7 @@
 **Track:** Save More Money · Sarvam Year-End Hackathon
 **Deadline:** 30 Dec 2026, 00:00 IST (29 Dec 18:30 UTC)
 **Workflow baseline:** 29 Dec 2026, 18:20 IST — **about 5 h 40 min left**
-**Repo:** <https://github.com/j4yop/pagar> · **App:** `https://pagar.vercel.app` (linked after first deploy)
+**Repo:** <https://github.com/j4yop/pagar> · **App:** <https://pagar-main-ec61.vercel.app>
 
 This is the operating plan for the build, not a wishlist. Every stage has a deliverable and a gate. **A stage is done only when its gate passes on `main` and, where relevant, on the deployed URL.** If the clock slips, use the cut order at the end — never cut tests, live deploy, privacy, video, or submission.
 
@@ -460,8 +460,8 @@ vercel --prod
 grep '^SARVAM_API_KEY=' ~/.env | cut -d= -f2- | vercel env add SARVAM_API_KEY production
 
 # Live checks
-curl -s https://pagar.vercel.app/api/health
-node scripts/smoke.mjs https://pagar.vercel.app
+curl -s https://pagar-main-ec61.vercel.app/api/health
+node scripts/smoke.mjs https://pagar-main-ec61.vercel.app
 
 # Anti-hardcode / India-only evidence
 grep -rnE "Northstar|52,150|47,640|4,850|2,160" src/lib/engine src/lib/rules   # expect no matches
@@ -476,7 +476,7 @@ Update this table at each gate; it is the single source of truth during the buil
 
 | Stage | Status | Gate evidence | Commit / URL |
 |---|---|---|---|
-| S0 Foundation | In progress | scaffold + research copied; docs/push/deploy next | — |
+| S0 Foundation | **Done** 18:25 IST | public repo pushed; `typecheck`/`lint`/`build` green; `/api/health` 200 on live URL; Vercel SSO protection disabled for public judging | `278032d` + stage-0 close · <https://pagar-main-ec61.vercel.app/api/health> |
 | S1 Rule pack + engine | Not started | — | — |
 | S2 Samples + Document AI | Not started | — | — |
 | S3 Report UI | Not started | — | — |

@@ -4,9 +4,9 @@
 
 Pagar reads an Indian offer letter or payslip, computes the real in-hand salary and statutory deductions with a deterministic, cited rule engine, flags the clauses that can cost you later, writes the HR email for you, and explains it all by voice in Indian languages.
 
-Built for the **Sarvam Year-End Hackathon** · Track: **Save More Money** · Deadline: 30 Dec 2026, 00:00 IST.
+Built for the **Sarvam Year-End Hackathon** · Track: **Save More Money** · Deadline: 30 Dec 2026, 00:00 IST · **Repo:** <https://github.com/j4yop/pagar>
 
-> **Build status:** Stage 0 foundation (repo, research archive, workflow, Next.js + Vercel skeleton). The app is being built stage by stage — see [`WORKFLOW.md`](WORKFLOW.md) for the live stage board. The live URL will appear here once Stage 0 deploys.
+> **Build status:** Stage 0 complete — repo, research archive, workflow, Next.js + Vercel skeleton live at **<https://pagar-main-ec61.vercel.app>**. The app is being built stage by stage — see [`WORKFLOW.md`](WORKFLOW.md) for the live stage board.
 
 ---
 
