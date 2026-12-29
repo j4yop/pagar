@@ -1,6 +1,6 @@
 # Test matrix — Pagar
 
-**Last run:** 29 Dec 2026, 19:49 IST · `pnpm test` **161 passed / 161** across 16 files; `pnpm typecheck`, `pnpm lint`, `pnpm build` green.
+**Last run:** 29 Dec 2026, 22:10 IST · `pnpm test` **161 passed / 161** across 16 files; `pnpm typecheck`, `pnpm lint`, `pnpm build` green; live `pnpm smoke` passed on the canonical URL.
 
 ## 1. Automated checks
 
