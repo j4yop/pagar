@@ -1,0 +1,137 @@
+{
+  "as_of": "2026-12-29T09:00:00Z",
+  "deadline_ist": "2026-12-30T00:00:00+05:30",
+  "track": "Save More Money",
+  "project": "Pagar (पगार) — salary-truth agent",
+  "note": "Feature-level prioritization for the upgraded Pagar spec. This does not re-open the 26 Dec track/idea council (Pagar 8.55/10, first of nine); the decision stands.",
+  "weights": {"utility": 0.30, "live": 0.20, "truth": 0.15, "diff": 0.15, "feasible": 0.20},
+  "dimensions": {
+    "utility": "Does it change a real user's decision or find rupees?",
+    "live": "Can it work end-to-end for a judge/user, key-free, with graceful failure?",
+    "truth": "Is the number deterministic, cited, and free of LLM arithmetic or hardcoded results?",
+    "diff": "Is it genuinely fresh against the 444-repo field and prior winners?",
+    "feasible": "Can it ship reliably in the ~9 hours left?"
+  },
+  "features": [
+    {
+      "id": "F1", "name": "Offer Truth decode", "tier": "P0",
+      "one_liner": "Offer/annexure → confirmed CTC components, fixed vs variable vs one-time, employer PF/gratuity/insurance separated from salary, first-year in-hand at 0/50/100% variable, CTC arithmetic check.",
+      "utility": 10, "live": 9, "truth": 9, "diff": 8, "feasible": 9
+    },
+    {
+      "id": "F2", "name": "Payslip Truth audit", "tier": "P0",
+      "one_liner": "Payslip → deterministic audit against a dated, cited rule pack: net-pay arithmetic, PF 12% and ceiling, EPS split, ESI, PT, gratuity basis, TDS sanity; every finding shows inputs, formula and source.",
+      "utility": 10, "live": 9, "truth": 10, "diff": 8, "feasible": 9
+    },
+    {
+      "id": "F3", "name": "50% wage-rule check", "tier": "P0",
+      "one_liner": "Flags low-basic structures under the first proviso to Section 2(y), Code on Wages 2019 (in force 21 Nov 2025) and quantifies the PF/gratuity/in-hand impact of the deemed-wage floor.",
+      "utility": 9, "live": 9, "truth": 8, "diff": 9, "feasible": 9
+    },
+    {
+      "id": "F4", "name": "Clause risk decoder", "tier": "P0",
+      "one_liner": "Finds bond, joining-bonus clawback, notice/buyout, probation, non-compete, variable-pay, relocation, ESOP and background-check clauses; shows the verbatim quote, risk level and the exact question to ask HR.",
+      "utility": 9, "live": 8, "truth": 8, "diff": 8, "feasible": 8
+    },
+    {
+      "id": "F5", "name": "Offer ↔ payslip match", "tier": "P1",
+      "one_liner": "Promised vs paid: fixed split, joining bonus, PF basis, variable payout and deductions; catches the first-salary mismatch and produces a dated discrepancy list.",
+      "utility": 10, "live": 8, "truth": 9, "diff": 9, "feasible": 7
+    },
+    {
+      "id": "F6", "name": "Multi-payslip drift", "tier": "P2",
+      "one_liner": "Two or more payslips: PF basis changes, TDS drift, February PT top-up, duplicate or one-off deductions, net-pay variance month over month.",
+      "utility": 8, "live": 8, "truth": 9, "diff": 7, "feasible": 6
+    },
+    {
+      "id": "F7", "name": "Two-offer compare", "tier": "P1",
+      "one_liner": "First-year real cash under variable haircuts, bond/clawback exposure, notice buyout, PF/gratuity and take-home side by side.",
+      "utility": 9, "live": 8, "truth": 9, "diff": 7, "feasible": 6
+    },
+    {
+      "id": "F8", "name": "Negotiation / restructuring simulator", "tier": "P1",
+      "one_liner": "What-if: shift special allowance into basic to meet the 50% floor, trade fixed vs variable, or change bonus; shows delta in in-hand, PF, gratuity, employer cost and compliance.",
+      "utility": 9, "live": 9, "truth": 9, "diff": 8, "feasible": 7
+    },
+    {
+      "id": "F9", "name": "Grounded voice Q&A", "tier": "P0",
+      "one_liner": "Ask by voice or text in 10 Indian languages + English; Saaras v4 → Prism intent → 105B answer strictly from the audit JSON → Bulbul v4 Flash; answers cite finding IDs and refuse what the documents do not support.",
+      "utility": 8, "live": 7, "truth": 8, "diff": 7, "feasible": 7
+    },
+    {
+      "id": "F10", "name": "HR action pack", "tier": "P0",
+      "one_liner": "Copy-ready HR email and follow-up quoting the payslip lines, the rule, the effective date and the rupee gap; evidence checklist and escalation path. No invented numbers.",
+      "utility": 10, "live": 10, "truth": 10, "diff": 7, "feasible": 10
+    },
+    {
+      "id": "F11", "name": "Line-by-line explainer", "tier": "P1",
+      "one_liner": "Tap any payslip line: what it is, the formula, whether it is statutory, and whether it is tax-deductible; plain-language explanation, no advice.",
+      "utility": 8, "live": 9, "truth": 9, "diff": 5, "feasible": 9
+    },
+    {
+      "id": "F12", "name": "Privacy-by-default", "tier": "P0",
+      "one_liner": "No database, no document logging, PII redaction before text LLM calls, explicit disclosure of what goes to Sarvam, and a clear-session button.",
+      "utility": 8, "live": 10, "truth": 9, "diff": 5, "feasible": 10
+    },
+    {
+      "id": "F13", "name": "Form 16 / AIS check", "tier": "Reject",
+      "one_liner": "Annual tax reconciliation. Rejected: Pramaan Vaani is live on this job; needs AIS/Form 16 scope and shifts Pagar from salary truth to tax filing.",
+      "utility": 6, "live": 4, "truth": 5, "diff": 2, "feasible": 3
+    },
+    {
+      "id": "F14", "name": "Telephony / avatar", "tier": "Reject",
+      "one_liner": "Phone number or video avatar. Rejected: cost, latency, and no extra truth; a web voice question is enough.",
+      "utility": 3, "live": 3, "truth": 3, "diff": 3, "feasible": 2
+    },
+    {
+      "id": "F15", "name": "Streaks & badges", "tier": "Reject",
+      "one_liner": "Gamification. Rejected: a payslip audit is a high-stakes one-time task, not a habit; badges add noise.",
+      "utility": 2, "live": 8, "truth": 4, "diff": 2, "feasible": 8
+    },
+    {
+      "id": "F16", "name": "Tax filing / investment advice", "tier": "Reject",
+      "one_liner": "Rejected: regulated, out of scope, impossible to verify live in the time left, and dilutes the salary-truth wedge.",
+      "utility": 5, "live": 2, "truth": 3, "diff": 2, "feasible": 1
+    },
+    {
+      "id": "F17", "name": "Exit-cost card", "tier": "P1",
+      "one_liner": "From the parsed offer: total cost of leaving early — remaining bond, joining-bonus clawback, notice buyout, relocation repayment — at a chosen exit month.",
+      "utility": 9, "live": 8, "truth": 9, "diff": 9, "feasible": 7
+    },
+    {
+      "id": "F18", "name": "Generic salary chatbot (LLM arithmetic)", "tier": "Reject",
+      "one_liner": "Rejected: if the LLM does the maths it can be wrong and uncited; the chat must sit on top of engine findings or not exist.",
+      "utility": 2, "live": 9, "truth": 2, "diff": 2, "feasible": 9
+    },
+    {
+      "id": "F19", "name": "EPFO login / passbook sync", "tier": "Reject",
+      "one_liner": "Rejected: handling EPFO credentials or session tokens violates the privacy posture; Jama Hua and Pramaan Vaani already cover passbook/Form 16 matching.",
+      "utility": 8, "live": 2, "truth": 6, "diff": 3, "feasible": 2
+    },
+    {
+      "id": "F20", "name": "AI salary roast / share flex card", "tier": "Reject",
+      "one_liner": "Rejected: entertainment, not utility; risks sharing payslip details and looks like a gimmick to judges.",
+      "utility": 1, "live": 9, "truth": 2, "diff": 2, "feasible": 9
+    },
+    {
+      "id": "F21", "name": "Blockchain payslip vault", "tier": "Reject",
+      "one_liner": "Rejected: solves no user problem here, adds wallet friction and breaks the no-storage default.",
+      "utility": 1, "live": 3, "truth": 3, "diff": 1, "feasible": 2
+    }
+  ],
+  "build_timeline_ist": [
+    {"slot": "15:00–15:30", "minutes": 30, "task": "New public repo + Next.js/TS scaffold + Vercel live skeleton; synthetic sample offer and two payslips; rule-pack files and test runner", "kind": "ship"},
+    {"slot": "15:30–16:40", "minutes": 70, "task": "Document AI pipeline: submit/poll/result, Parse + Extract in parallel, confirm-fields form, manual-entry fallback; samples use the same upload path", "kind": "build"},
+    {"slot": "16:40–17:55", "minutes": 75, "task": "Deterministic engine + 30 tests: net arithmetic, PF (₹25k ceiling, Sept split month), ESI, PT (verified states, Feb top-up), 50% rule, gratuity, TDS sanity, offer CTC/in-hand, clause rules", "kind": "build"},
+    {"slot": "17:55–18:50", "minutes": 55, "task": "Report UI (offer + payslip): headline numbers, findings by severity, show-the-math, citations, clause quotes, first-year in-hand", "kind": "build"},
+    {"slot": "18:50–19:30", "minutes": 40, "task": "HR action pack, privacy page, PII redaction, error and empty states", "kind": "build"},
+    {"slot": "19:30–20:20", "minutes": 50, "task": "Grounded voice Q&A: Saaras v4 → Prism intent → 105B → Bulbul v4 Flash; text fallback; quick-question chips", "kind": "build"},
+    {"slot": "20:20–20:35", "minutes": 15, "task": "P0 freeze + live smoke tests on the deployed URL; P1 gate opens only if P0 is green", "kind": "test"},
+    {"slot": "20:35–21:15", "minutes": 40, "task": "P1 gate only: offer ↔ payslip match (F5) or exit-cost card (F17); otherwise harden P0", "kind": "build"},
+    {"slot": "21:15–22:00", "minutes": 45, "task": "README + test matrix + architecture + 2:30 demo video + mobile and error-state pass", "kind": "build"},
+    {"slot": "22:00–22:25", "minutes": 25, "task": "Final deploy, clean-browser mobile E2E, live smoke test, backup video link", "kind": "test"},
+    {"slot": "22:25–22:50", "minutes": 25, "task": "Final submission form, feedback form, post; confirm receipt", "kind": "ship"},
+    {"slot": "22:50–23:45", "minutes": 55, "task": "Buffer; no risky changes after 23:00 IST; hard stop before 23:45 IST", "kind": "buffer"}
+  ],
+  "prioritization_note": "Overall score orders the catalogue, but tiering is not pure score: P0 is the smallest set that protects the judges' rubric (works, Sarvam depth, usefulness, originality) and must be live and tested before any P1 starts. F9 (voice) is P0 for Sarvam depth even though its score is below some P1 items. P1 is built only in the 20:35–21:15 gate if P0 is green; otherwise it is documented roadmap, not a fake button. Scores are product judgments for planning, not official results."
+}

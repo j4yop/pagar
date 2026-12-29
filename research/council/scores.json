@@ -1,0 +1,166 @@
+{
+  "weights": {
+    "works": 0.25,
+    "depth": 0.15,
+    "useful": 0.2,
+    "original": 0.15,
+    "demo": 0.1,
+    "winnable": 0.15
+  },
+  "ideas": [
+    {
+      "id": "G1",
+      "name": "Sthir",
+      "track": "Hit the Gym",
+      "works": 7.0,
+      "depth": 8.0,
+      "useful": 8.0,
+      "original": 4.5,
+      "demo": 7.5,
+      "winnable": 4.0,
+      "overall": 6.58
+    },
+    {
+      "id": "G2",
+      "name": "Khaana Ke Baad",
+      "track": "Hit the Gym",
+      "works": 7.5,
+      "depth": 7.0,
+      "useful": 9.0,
+      "original": 7.0,
+      "demo": 8.0,
+      "winnable": 6.5,
+      "overall": 7.55
+    },
+    {
+      "id": "G3",
+      "name": "Pehla Kadam",
+      "track": "Hit the Gym",
+      "works": 8.0,
+      "depth": 7.0,
+      "useful": 9.0,
+      "original": 8.0,
+      "demo": 8.0,
+      "winnable": 7.0,
+      "overall": 7.9
+    },
+    {
+      "id": "R1",
+      "name": "Aakhri Panna",
+      "track": "Read More Books",
+      "works": 7.0,
+      "depth": 6.0,
+      "useful": 7.0,
+      "original": 4.0,
+      "demo": 7.0,
+      "winnable": 3.5,
+      "overall": 5.88
+    },
+    {
+      "id": "R2",
+      "name": "Aage Padho",
+      "track": "Read More Books",
+      "works": 7.0,
+      "depth": 6.0,
+      "useful": 6.0,
+      "original": 5.0,
+      "demo": 7.0,
+      "winnable": 4.0,
+      "overall": 5.9
+    },
+    {
+      "id": "R3",
+      "name": "Kinaara",
+      "track": "Read More Books",
+      "works": 7.0,
+      "depth": 7.0,
+      "useful": 7.5,
+      "original": 6.0,
+      "demo": 7.0,
+      "winnable": 4.5,
+      "overall": 6.58
+    },
+    {
+      "id": "S1",
+      "name": "Pagar (PayHaq)",
+      "track": "Save More Money",
+      "works": 8.5,
+      "depth": 8.0,
+      "useful": 10.0,
+      "original": 8.0,
+      "demo": 9.0,
+      "winnable": 7.5,
+      "overall": 8.55
+    },
+    {
+      "id": "S2",
+      "name": "Kata",
+      "track": "Save More Money",
+      "works": 7.5,
+      "depth": 7.0,
+      "useful": 8.0,
+      "original": 5.0,
+      "demo": 8.0,
+      "winnable": 5.0,
+      "overall": 6.83
+    },
+    {
+      "id": "S3",
+      "name": "Dawa Daam",
+      "track": "Save More Money",
+      "works": 6.0,
+      "depth": 7.0,
+      "useful": 9.0,
+      "original": 6.0,
+      "demo": 6.5,
+      "winnable": 4.0,
+      "overall": 6.5
+    }
+  ],
+  "benchmarks": [
+    {
+      "track": "Save More Money",
+      "project": "Pramaan Vaani",
+      "score": 8.7,
+      "live": true
+    },
+    {
+      "track": "Read More Books",
+      "project": "Manan",
+      "score": 8.6,
+      "live": true
+    },
+    {
+      "track": "Hit the Gym",
+      "project": "MudraCoach",
+      "score": 8.5,
+      "live": true
+    }
+  ],
+  "tracks": [
+    {
+      "track": "Save More Money",
+      "best_idea": "Pagar (PayHaq)",
+      "idea_score": 8.55,
+      "benchmark_score": 8.7,
+      "winnability": 8.5,
+      "verdict": "Best fit: white-space + founder edge"
+    },
+    {
+      "track": "Hit the Gym",
+      "best_idea": "Pehla Kadam",
+      "idea_score": 7.9,
+      "benchmark_score": 8.5,
+      "winnability": 7.0,
+      "verdict": "Open women-first niche; weaker execution fit"
+    },
+    {
+      "track": "Read More Books",
+      "best_idea": "Kinaara",
+      "idea_score": 6.58,
+      "benchmark_score": 8.6,
+      "winnability": 4.5,
+      "verdict": "Too crowded; every angle taken"
+    }
+  ]
+}
