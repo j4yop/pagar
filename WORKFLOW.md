@@ -478,13 +478,19 @@ Update this table at each gate; it is the single source of truth during the buil
 |---|---|---|---|
 | S0 Foundation | **Done** 18:25 IST | public repo pushed; `typecheck`/`lint`/`build` green; `/api/health` 200 on live URL; Vercel SSO protection disabled for public judging | `278032d` + stage-0 close · <https://pagar-main-ec61.vercel.app/api/health> |
 | S1 Rule pack + engine | **Done** 18:37 IST | `pnpm test` 133/133 passing (11 files); `typecheck`, `lint`, `build` green; worked examples (payslip A, payslip B, offer, 50% rule, Sep-2026 split month) exact; India-only + anti-hardcode scans green; rule sources documented | `src/lib/engine`, `src/lib/rules`, `tests/`, `docs/rule-sources.md` |
-| S2 Samples + Document AI | Not started | — | — |
-| S3 Report UI | Not started | — | — |
-| S4 Clauses + HR pack + privacy | Not started | — | — |
-| S5 Grounded voice Q&A | Not started | — | — |
-| S6 P0 freeze | Not started | — | — |
-| S7 P1 gate / harden | Not started | — | — |
-| S8 Docs + demo + submit | Not started | — | — |
+| S2 Samples + Document AI | **Done** 19:38 IST | 3 synthetic PDFs generated and read through the same submit → interpret pipeline; local PDF text fallback; Parse submit/status/results wired; field extraction exact on all three samples (`tests/extract.test.ts`, `tests/api.test.ts`) | `public/samples/`, `scripts/make-samples.py`, `src/app/api/doc/*`, `src/lib/extract/*` |
+| S3 Report UI | **Done** 19:47 IST | Upload → reading → confirm → report; mobile 390 + desktop 1440 no overflow; samples, manual mode, edit-inputs round-trip, print; clear vs likely, math, rule ID/source | `src/components/*`, `src/app/page.tsx` |
+| S4 Clauses + HR pack + privacy | **Done** 19:48 IST | Verified quotes, 105B hybrid wired with regex fallback; payslip/offer emails, follow-up, evidence checklist; PII redaction + `/privacy` page | `src/lib/action-pack.ts`, `src/lib/privacy.ts`, `src/lib/sarvam/clauses-llm.ts`, `tests/action-pack.test.ts`, `tests/privacy.test.ts` |
+| S5 Grounded voice Q&A | **Done (typed live; speech needs key)** 19:49 IST | `/api/voice/ask` typed path works without a key; Prism/105B/Saaras/Bulbul wired for keyed deployments; numeric + citation guard tested; mic UI + 11 languages | `src/lib/voice.ts`, `src/app/api/voice/ask/route.ts`, `src/components/voice-panel.tsx`, `tests/voice-grounding.test.ts` |
+| S6 P0 freeze | **In progress** | Full `pnpm test` 161/161, typecheck/lint/build green locally; live smoke + P0 tag after deploy | pending commit + live URL |
+| S7 P1 gate / harden | **Roadmap only** | F5 Offer ↔ payslip match not built; no fake button; P0 is the product | — |
+| S8 Docs + demo + submit | **In progress** | README, architecture, Sarvam notes, test matrix, demo script, screenshots; demo video + final submission pending | `README.md`, `docs/*` |
+
+### As-built notes
+
+- Document AI Parse is the live parse path; structured fields are extracted deterministically from the parsed text so the same audit works with OCR or a local PDF text layer. Extract is documented but not in the audit path (see `docs/architecture.md` §4).
+- `SARVAM_API_KEY` was absent from the build environment. The app therefore ships with an honest keyless path: born-digital PDFs use the local text layer, images/DOCX return a clear manual-entry message, typed voice Q&A works deterministically, and the microphone/spoken answer switch on automatically when the key is configured. The UI/health never claims otherwise.
+- P0 freeze tag pending after the live smoke on the deployed build.
 
 ---
 
