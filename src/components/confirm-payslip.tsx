@@ -70,7 +70,9 @@ export function ConfirmPayslip({
   const [gratuityDeducted, setGratuityDeducted] = useState(toInput(initial.gratuityDeductedPaise));
   const [otherDeductions, setOtherDeductions] = useState<Row[]>(rowsFrom(initial.otherDeductions));
   const [netPaid, setNetPaid] = useState(toInput(initial.netPaidPaise));
-  const [pfApplicable, setPfApplicable] = useState(true);
+  const [pfApplicable, setPfApplicable] = useState<boolean | undefined>(
+    initial.pfEmployeePaise > 0 ? true : undefined,
+  );
   const [pfBasis, setPfBasis] = useState<"unknown" | "ceiling" | "actual">("unknown");
   const [gender, setGender] = useState<Gender | "">("");
   const [disability, setDisability] = useState(false);
@@ -314,7 +316,24 @@ export function ConfirmPayslip({
           <div className="panel p-4 sm:p-5">
             <SectionTitle kicker="Applicability" title="PF, ESI and PT context" />
             <div className="grid gap-2.5 sm:grid-cols-2">
-              <Toggle id="pf-applicable" checked={pfApplicable} onChange={setPfApplicable} label="PF applies to this employment" hint="Turn off only for an excluded employee or an uncovered establishment." />
+              <label className="block rounded-lg border border-line bg-white/50 p-3 text-sm" htmlFor="pf-applicable">
+                <span className="mb-1 block font-semibold">PF coverage</span>
+                <select
+                  id="pf-applicable"
+                  className="field"
+                  value={pfApplicable === undefined ? "unknown" : pfApplicable ? "yes" : "no"}
+                  onChange={(event) =>
+                    setPfApplicable(event.target.value === "unknown" ? undefined : event.target.value === "yes")
+                  }
+                >
+                  <option value="unknown">Not sure — let Pagar assess</option>
+                  <option value="yes">PF applies to this employment</option>
+                  <option value="no">PF does not apply (excluded / uncovered)</option>
+                </select>
+                <span className="mt-1 block text-xs leading-5 text-muted">
+                  Leave “not sure” unless the payslip or policy is clear. Pagar then asks for confirmation instead of inventing a missing deduction.
+                </span>
+              </label>
               <label className="block rounded-lg border border-line bg-white/50 p-3 text-sm" htmlFor="pf-basis">
                 <span className="mb-1 block font-semibold">PF contribution basis</span>
                 <select id="pf-basis" className="field" value={pfBasis} onChange={(e) => setPfBasis(e.target.value as "unknown" | "ceiling" | "actual")}>

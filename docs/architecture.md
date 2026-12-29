@@ -13,7 +13,7 @@
                                          ▼
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ POST /api/doc/submit                                                         │
-│  • validate type/size (PDF, JPG, PNG, DOCX; ≤10 MB)                           │
+│  • validate type/size (PDF, JPG, PNG, DOCX; ≤4 MB)                           │
 │  • key present  → Sarvam Document AI Parse job                                │
 │  • key absent   → unpdf local text layer (born-digital PDF only)              │
 │  • Parse failure for a PDF → local text layer fallback                       │
