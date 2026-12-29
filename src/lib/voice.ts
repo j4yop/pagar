@@ -65,7 +65,9 @@ export function compactFindings(findings: Finding[]): VoiceFinding[] {
     amountText:
       finding.amountPaise !== undefined
         ? finding.amountMaxPaise !== undefined
-          ? `${formatINR(finding.amountPaise)}–${formatINR(finding.amountMaxPaise)}`
+          ? finding.amountPaise === finding.amountMaxPaise
+            ? formatINR(finding.amountPaise)
+            : `${formatINR(finding.amountPaise)}–${formatINR(finding.amountMaxPaise)}`
           : formatINR(finding.amountPaise)
         : undefined,
   }));

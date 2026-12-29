@@ -158,7 +158,7 @@ export function Workspace() {
 
   const interpret = async (
     text: string,
-    hint: DocType,
+    hint: DocType | "auto",
     nextSource: Source,
     uploadWarnings: string[],
   ) => {
@@ -251,7 +251,7 @@ export function Workspace() {
         await sleep(250);
         await interpret(
           data.text,
-          hint,
+          "auto",
           "local-text",
           Array.isArray(data.warnings) ? data.warnings.filter((x): x is string => typeof x === "string") : [],
         );
@@ -261,7 +261,7 @@ export function Workspace() {
       setReadingStage(1);
       const parsed = await pollParseJob(data.jobId);
       setReadingStage(2);
-      await interpret(parsed.text, hint, "document-ai", parsed.warnings);
+      await interpret(parsed.text, "auto", "document-ai", parsed.warnings);
     } catch (err) {
       const appError =
         typeof err === "object" && err !== null && "message" in err

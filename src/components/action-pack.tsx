@@ -21,17 +21,21 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) 
     <button
       type="button"
       className="btn btn-secondary text-[0.8rem]"
-      onClick={async () => {
+      onClick={() => {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
         try {
-          await navigator.clipboard.writeText(text);
-        } catch {
-          const area = document.createElement("textarea");
-          area.value = text;
-          document.body.appendChild(area);
-          area.select();
           document.execCommand("copy");
-          area.remove();
+        } catch {
+          // Clipboard API remains a best-effort fallback.
+          void navigator.clipboard?.writeText(text).catch(() => undefined);
         }
+        area.remove();
         setCopied(true);
         setTimeout(() => setCopied(false), 1800);
       }}
