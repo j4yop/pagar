@@ -482,9 +482,9 @@ Update this table at each gate; it is the single source of truth during the buil
 | S3 Report UI | **Done** 19:47 IST | Upload → reading → confirm → report; mobile 390 + desktop 1440 no overflow; samples, manual mode, edit-inputs round-trip, print; clear vs likely, math, rule ID/source | `src/components/*`, `src/app/page.tsx` |
 | S4 Clauses + HR pack + privacy | **Done** 19:48 IST | Verified quotes, 105B hybrid wired with regex fallback; payslip/offer emails, follow-up, evidence checklist; PII redaction + `/privacy` page | `src/lib/action-pack.ts`, `src/lib/privacy.ts`, `src/lib/sarvam/clauses-llm.ts`, `tests/action-pack.test.ts`, `tests/privacy.test.ts` |
 | S5 Grounded voice Q&A | **Done (typed live; speech needs key)** 19:49 IST | `/api/voice/ask` typed path works without a key; Prism/105B/Saaras/Bulbul wired for keyed deployments; numeric + citation guard tested; mic UI + 11 languages | `src/lib/voice.ts`, `src/app/api/voice/ask/route.ts`, `src/components/voice-panel.tsx`, `tests/voice-grounding.test.ts` |
-| S6 P0 freeze | **Done** 22:10 IST | `pnpm test` 161/161, typecheck/lint/build green; live smoke on the canonical URL passed (samples, fresh upload, non-Indian refusal, typed grounded voice, tax refusal); P0 tag | `218e72e` · <https://pagar-main-ec61.vercel.app> |
+| S6 P0 freeze | **Done** 22:10 IST | `pnpm test` 161/161, typecheck/lint/build green; live smoke on the canonical URL passed (samples, fresh upload, non-Indian refusal, typed grounded voice, tax refusal); P0 tag | `ba53bbd` · <https://pagar-main-ec61.vercel.app> |
 | S7 P1 gate / harden | **Roadmap only** | F5 Offer ↔ payslip match not built; no fake button; P0 is the product | — |
-| S8 Docs + demo + submit | **Done** 22:09 IST | README + screenshots, architecture, Sarvam notes, test matrix, 2:30 shot list; 68-second captioned live demo at `/pagar-demo.mp4` | `218e72e`, `public/pagar-demo.mp4` |
+| S8 Docs + demo + submit | **Done** 22:09 IST | README + screenshots, architecture, Sarvam notes, test matrix, 2:30 shot list; 68-second captioned live demo at `/pagar-demo.mp4` | `ba53bbd`, `public/pagar-demo.mp4` |
 
 ### As-built notes
 
