@@ -228,7 +228,7 @@ export function Workspace() {
     } satisfies AppError;
   };
 
-  const analyzeFile = async (file: File, hint: DocType) => {
+  const analyzeFile = async (file: File) => {
     setStep("reading");
     setError(null);
     setReadingStage(0);
@@ -274,13 +274,14 @@ export function Workspace() {
   };
 
   const runSample = async (name: string, type: DocType) => {
+    setDocType(type);
     setBusySample(name);
     try {
       const response = await fetch(`/samples/${name}`);
       if (!response.ok) throw new Error("sample unavailable");
       const blob = await response.blob();
       const file = new File([blob], name, { type: "application/pdf" });
-      await analyzeFile(file, type);
+      await analyzeFile(file);
     } catch {
       setError({ code: "SAMPLE_FAILED", message: "The sample could not be loaded. Refresh and try again." });
       setStep("landing");
@@ -555,7 +556,7 @@ export function Workspace() {
                       onDrop={(event) => {
                         event.preventDefault();
                         const file = event.dataTransfer.files?.[0];
-                        if (file) void analyzeFile(file, docType);
+                        if (file) void analyzeFile(file);
                       }}
                     >
                       <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/70 text-xl" aria-hidden>↑</span>
@@ -569,7 +570,7 @@ export function Workspace() {
                         accept=".pdf,.png,.jpg,.jpeg,.docx,application/pdf,image/png,image/jpeg"
                         onChange={(event) => {
                           const file = event.target.files?.[0];
-                          if (file) void analyzeFile(file, docType);
+                          if (file) void analyzeFile(file);
                           event.target.value = "";
                         }}
                       />
