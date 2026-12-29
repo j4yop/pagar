@@ -25,5 +25,5 @@
 ## Export
 
 - 1920×1080 or 1440×900, H.264 MP4, 24–30 fps, clear audio.
-- File name `pagar-demo.mp4`.
+- File name `pagar-demo.mp4`; the captioned 68-second cut is in `public/pagar-demo.mp4`.
 - Upload to the submission form; keep the repo README’s live URL and sample links.

@@ -10,6 +10,7 @@ pnpm test
 pnpm typecheck
 pnpm lint
 pnpm build
+pnpm smoke        # live URL checks; set PAGAR_URL=http://localhost:3000 for local
 ```
 
 | File | What it proves |
